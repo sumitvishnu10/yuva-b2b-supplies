@@ -72,8 +72,9 @@ export function Contact() {
     setSubmitError('');
 
     try {
-      // POST to the local PHP script on the same domain
-      const response = await fetch('/send-email.php', {
+      // POST to the production PHP script via environment variable
+      const EMAIL_API_URL = import.meta.env.VITE_EMAIL_API_URL;
+      const response = await fetch(EMAIL_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -89,7 +90,7 @@ export function Contact() {
       try {
         result = JSON.parse(responseText);
       } catch (e) {
-        throw new Error('Server returned an invalid JSON response. See console for details.');
+        throw new Error('Endpoint returned HTML/invalid JSON. The PHP server might not be executing the file correctly.');
       }
 
       if (result.success) {
@@ -186,8 +187,8 @@ export function Contact() {
           <div className="contact-form-container">
             {isSubmitted ? (
               <div className="contact-success-message" style={{ padding: '2rem', textAlign: 'center', backgroundColor: '#e6f7eb', color: '#2d6a4f', borderRadius: '8px' }}>
-                <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem', fontWeight: 'bold' }}>Request Sent Successfully</h3>
-                <p>Thank you for your enquiry. Our team will get back to you shortly.</p>
+                <h3 style={{ marginBottom: '1rem', fontSize: '1.5rem', fontWeight: 'bold' }}>Your enquiry has been sent successfully.</h3>
+                <p>We will get back to you shortly.</p>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>

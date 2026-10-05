@@ -1,6 +1,30 @@
 <?php
+// Enable safe server-side logging, disable display_errors to keep JSON clean
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+error_reporting(E_ALL);
+ini_set('error_log', __DIR__ . '/email_error.log');
+
 // Set headers for CORS and JSON response
 header('Content-Type: application/json; charset=utf-8');
+
+$allowedOrigins = [
+    'https://yuvab2bsupplies.com',
+    'https://www.yuvab2bsupplies.com',
+    'https://yuva-b2b-supplies.vercel.app',
+    'http://localhost:5173',
+    'http://localhost:4173'
+];
+
+$origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
+if (in_array($origin, $allowedOrigins)) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+} else {
+    header('Access-Control-Allow-Origin: https://yuvab2bsupplies.com');
+}
+
+header('Access-Control-Allow-Methods: POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
 
 // If it's an OPTIONS request, return 200 (Preflight)
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -11,16 +35,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 // Only allow POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
+    echo json_encode(['success' => false, 'message' => 'POST request required.']);
     exit;
 }
 
 // Load Composer's autoloader (assumes vendor directory is in the same directory as this script on Hostinger)
 $autoloadPath = __DIR__ . '/vendor/autoload.php';
 if (!file_exists($autoloadPath)) {
-    error_log("PHPMailer autoloader not found at: " . $autoloadPath);
+    error_log("PHPMailer Error: vendor/autoload.php not found at " . $autoloadPath);
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Server configuration error.']);
+    echo json_encode(['success' => false, 'message' => 'Unable to send your request. Please try again.']);
     exit;
 }
 require $autoloadPath;
@@ -34,9 +58,9 @@ if (file_exists(__DIR__ . '/../smtp-config.php')) {
 }
 
 if (!file_exists($configPath)) {
-    error_log("SMTP configuration file not found.");
+    error_log("SMTP configuration error: smtp-config.php not found.");
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Server configuration error.']);
+    echo json_encode(['success' => false, 'message' => 'Unable to send your request. Please try again.']);
     exit;
 }
 $smtpConfig = require $configPath;
@@ -57,7 +81,7 @@ if (!$input) {
 if (!empty($input['botcheck']) || !empty($input['website_url'])) {
     // Honeypot triggered, silently reject
     http_response_code(200);
-    echo json_encode(['success' => true, 'message' => 'Request sent successfully.']);
+    echo json_encode(['success' => true, 'message' => 'Your enquiry has been sent successfully.']);
     exit;
 }
 
@@ -114,26 +138,23 @@ try {
     $mail->addAddress('admin@yuvab2bsupplies.com', 'Admin');
 
     // Subject
-    $mail->Subject = 'New B2B Enquiry — YUVA B2B SUPPLIES';
+    $mail->Subject = 'New B2B Enquiry — YUVA B2B SUPPLIES' . (!empty($companyName) ? ' — ' . $companyName : '');
 
     // Plain text body
     $plainText = "YUVA B2B SUPPLIES\n";
-    $plainText .= "NEW WEBSITE ENQUIRY\n";
-    $plainText .= "==============================\n\n";
-    $plainText .= "CUSTOMER DETAILS\n";
-    $plainText .= "------------------------------\n";
+    $plainText .= "New Business Enquiry\n\n";
+    $plainText .= "--------------------------------\n\n";
+    $plainText .= "CLIENT DETAILS\n\n";
     $plainText .= "Full Name:\n{$fullName}\n\n";
     $plainText .= "Company Name:\n{$companyName}\n\n";
     $plainText .= "Email Address:\n{$email}\n\n";
-    $plainText .= "Phone Number:\n{$phone}\n\n\n";
-    $plainText .= "REQUIREMENT\n";
-    $plainText .= "------------------------------\n";
+    $plainText .= "Phone Number:\n{$phone}\n\n";
     $plainText .= "Product / Requirement:\n{$requirement}\n\n";
     $plainText .= "Quantity / Approx. Requirement:\n{$quantity}\n\n";
-    $plainText .= "Message:\n{$message}\n\n\n";
-    $plainText .= "SOURCE\n";
-    $plainText .= "------------------------------\n";
-    $plainText .= "YUVA B2B SUPPLIES Website\n";
+    $plainText .= "Message:\n{$message}\n\n";
+    $plainText .= "--------------------------------\n\n";
+    $plainText .= "Source:\n";
+    $plainText .= "YUVA B2B SUPPLIES Website Enquiry Form\n";
 
     // HTML body
     $htmlBody = "
@@ -212,12 +233,16 @@ try {
 
     $mail->send();
     http_response_code(200);
-    echo json_encode(['success' => true, 'message' => 'Request sent successfully.']);
+    echo json_encode(['success' => true, 'message' => 'Your enquiry has been sent successfully.']);
 } catch (Exception $e) {
-    // Log the detailed error server-side
-    error_log("PHPMailer Error: " . $mail->ErrorInfo);
-    // Return a generic error to the client
+    // Log the detailed error server-side for debugging
+    error_log("=== EMAIL SENDING FAILURE ===");
+    error_log("PHP Exception: " . $e->getMessage());
+    error_log("PHPMailer ErrorInfo (Connection/Auth/TLS): " . $mail->ErrorInfo);
+    error_log("=============================");
+    
+    // Return a generic error to the client, clean JSON
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Unable to send request.']);
+    echo json_encode(['success' => false, 'message' => 'Unable to send your request. Please try again.']);
 }
 ?>
