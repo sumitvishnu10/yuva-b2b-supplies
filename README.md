@@ -1,16 +1,11 @@
-# React + Vite
+# YUVA B2B SUPPLIES website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Quote enquiries
 
-Currently, two official plugins are available:
+The Request a Quote form validates the customer's name, company, email, phone number, and product requirement, then opens WhatsApp chat with **+91 98404 15504** and a pre-filled message containing all form details. Customers review the message and press Send in WhatsApp to submit it.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This flow uses WhatsApp click-to-chat directly. It does not require a PHP endpoint, Brevo credentials, a database, or email-related frontend environment variables.
 
-## React Compiler
+## Local checks
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run `npm run build` and `npm run lint` for frontend checks.
