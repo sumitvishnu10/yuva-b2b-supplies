@@ -4,6 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow-x: clip;
 }
 
 .about-container {
@@ -15,9 +16,13 @@
 
 .about-grid {
   display: grid;
-  grid-template-columns: 54% 46%;
+  grid-template-columns: 1.15fr 1fr;
   gap: 60px;
   align-items: center;
+}
+
+.about-grid > * {
+  min-width: 0;
 }
 
 /* Left Content */
@@ -34,28 +39,28 @@
   letter-spacing: 2.5px;
   text-transform: uppercase;
   color: var(--classic-blue);
-  margin-bottom: 30px;
+  margin-bottom: 18px;
 }
 
 .about .section-title {
   font-family: var(--font-heading);
-  font-size: clamp(40px, 4vw, 52px);
+  font-size: clamp(34px, 3.6vw, 48px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.12;
   color: var(--blue-slate);
-  margin-bottom: 40px;
-  max-width: 650px;
+  margin-bottom: 24px;
+  max-width: 600px;
 }
 
 .about-text-group {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  margin-bottom: 35px;
+  gap: 18px;
+  margin-bottom: 28px;
   font-size: 18px;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--classic-blue);
-  max-width: 680px;
+  max-width: 600px;
 }
 
 .about-text-group p {
@@ -74,6 +79,12 @@
   border: 1px solid var(--powder-blue);
   box-shadow: 0 4px 12px rgba(2, 44, 80, 0.03);
   max-width: fit-content;
+  transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.about-highlight:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-gray);
 }
 
 .highlight-line {
@@ -102,10 +113,6 @@
   width: 100%;
   display: flex;
   justify-content: center;
-}
-
-.about-image-reveal {
-  width: 100%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(2, 44, 80, 0.06);
@@ -118,33 +125,11 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Animations added via Reveal component but we add base transitions here if needed */
-
-/* Custom Reveal Animations */
-.about .reveal {
-  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.about .reveal-left {
-  opacity: 0;
-  transform: translateY(15px);
-}
-
-.about .reveal-left.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.about .reveal-right {
-  opacity: 0;
-  transform: scale(0.97);
-}
-
-.about .reveal-right.active {
-  opacity: 1;
-  transform: scale(1);
+.about-image-wrapper:hover .about-image {
+  transform: scale(1.03);
 }
 
 /* Responsive Design */

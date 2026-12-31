@@ -3,10 +3,34 @@ import { useLocation } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Paperclip, Droplet, FlaskConical, PackageOpen, HardHat, Coffee } from 'lucide-react';
+import {
+  Paperclip,
+  Sparkles,
+  PackageOpen,
+  HardHat,
+  Coffee,
+  Gift,
+  Check,
+  MessageCircle,
+  ArrowUpRight,
+} from 'lucide-react';
+import { MOTION, runResponsiveMotion, animateSectionReveal, attachHoverMotion } from '../utils/motion';
+import officeStationeryImg from '../assets/products/office-stationery.webp';
+import cleaningJanitorialImg from '../assets/products/cleaning-janitorial.webp';
+import packagingMaterialsImg from '../assets/products/packaging-materials.webp';
+import safetyGearsImg from '../assets/products/safety-gears.webp';
+import pantryMaterialsImg from '../assets/products/pantry-materials.webp';
+import procurementGiftsImg from '../assets/products/procurement-gifts.webp';
 import './Products.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const WHATSAPP_NUMBER = '919840415504';
+
+function buildCategoryWhatsAppUrl(categoryTitle) {
+  const text = `Hello YUVA B2B SUPPLIES, I would like to request a quote for ${categoryTitle}.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
 
 export function Products() {
   const location = useLocation();
@@ -14,145 +38,240 @@ export function Products() {
 
   const categories = [
     {
-      id: "01",
-      slug: "office-stationery",
-      title: "OFFICE STATIONERY",
-      desc: "Everyday office stationery and workplace essentials. We provide reliable business stationery and office supplies for productive environments.",
-      icon: <Paperclip size={24} />
+      id: '01',
+      slug: 'office-stationery',
+      title: 'Office Stationery',
+      image: officeStationeryImg,
+      imageAlt: 'Office stationery supplies including notebooks, pens, folders, sticky notes, and printer paper',
+      accent: '#0F4C81',
+      accentBg: 'rgba(15, 76, 129, 0.08)',
+      icon: <Paperclip size={20} aria-hidden="true" />,
+      items: [
+        'Notebooks & Pads',
+        'Pens & Writing Instruments',
+        'Files & Folders',
+        'Sticky Notes & Flags',
+        'Paper Products',
+        'And More',
+      ],
     },
     {
-      id: "02",
-      slug: "sanitation-janitorial",
-      title: "SANITATION & JANITORIAL",
-      desc: "Essential sanitation products and janitorial supplies. Keep your facility maintained with quality workplace hygiene products and cleaning supplies.",
-      icon: <Droplet size={24} />
+      id: '02',
+      slug: 'cleaning-janitorial',
+      title: 'Cleaning & Janitorial Products',
+      image: cleaningJanitorialImg,
+      imageAlt: 'Commercial cleaning and janitorial supplies including floor cleaners, glass cleaners, disinfectants, and microfiber tools',
+      accent: '#0D6E8A',
+      accentBg: 'rgba(13, 110, 138, 0.09)',
+      icon: <Sparkles size={20} aria-hidden="true" />,
+      items: [
+        'Floor Cleaners',
+        'Glass Cleaners',
+        'Toilet Cleaners',
+        'Disinfectants',
+        'Cleaning Accessories',
+        'And More',
+      ],
     },
     {
-      id: "03",
-      slug: "cleaning-chemicals",
-      title: "CLEANING CHEMICALS",
-      desc: "Professional cleaning chemicals and commercial cleaning products designed for routine maintenance and industrial cleaning supplies requirements.",
-      icon: <FlaskConical size={24} />
+      id: '03',
+      slug: 'packaging-materials',
+      title: 'Packaging Materials',
+      image: packagingMaterialsImg,
+      imageAlt: 'Wholesale B2B packaging materials including corrugated boxes, cartons, packing tapes, bubble wrap, stretch film, and poly pouches',
+      accent: '#2B5B84',
+      accentBg: 'rgba(43, 91, 132, 0.09)',
+      icon: <PackageOpen size={20} aria-hidden="true" />,
+      items: [
+        'Corrugated Boxes',
+        'Carton Boxes',
+        'Packing Tapes',
+        'Bubble Wrap',
+        'Stretch Film',
+        'Poly Bags & Pouches',
+        'And More',
+      ],
     },
     {
-      id: "04",
-      slug: "packaging-materials",
-      title: "PACKAGING MATERIALS",
-      desc: "Reliable packaging materials and packaging products to support your storage, handling, and daily business packaging supplies needs.",
-      icon: <PackageOpen size={24} />
+      id: '04',
+      slug: 'safety-gears',
+      title: 'Safety Gears',
+      image: safetyGearsImg,
+      imageAlt: 'Industrial safety gears and PPE including helmets, safety shoes, gloves, goggles, masks, high visibility jackets, and ear protection',
+      accent: '#B45309',
+      accentBg: 'rgba(180, 83, 9, 0.09)',
+      icon: <HardHat size={20} aria-hidden="true" />,
+      items: [
+        'Helmets',
+        'Safety Shoes',
+        'Gloves',
+        'Goggles',
+        'Masks & Respirators',
+        'High Visibility Jackets',
+        'Ear Protection',
+        'And More',
+      ],
     },
     {
-      id: "05",
-      slug: "safety-ppe",
-      title: "SAFETY EQUIPMENT & PPE",
-      desc: "Certified safety equipment and personal protective equipment (PPE) to ensure compliance with essential workplace safety supplies.",
-      icon: <HardHat size={24} />
+      id: '05',
+      slug: 'pantry-materials',
+      title: 'Pantry Materials',
+      image: pantryMaterialsImg,
+      imageAlt: 'Corporate pantry materials including tea, coffee, sugar, salt, snacks, beverages, paper cups, plates, tissues, and food storage',
+      accent: '#7C5840',
+      accentBg: 'rgba(124, 88, 64, 0.09)',
+      icon: <Coffee size={20} aria-hidden="true" />,
+      items: [
+        'Tea & Coffee',
+        'Sugar & Salt',
+        'Biscuits & Snacks',
+        'Beverages',
+        'Paper Cups & Plates',
+        'Tissue & Napkins',
+        'Food Storage',
+        'And More',
+      ],
     },
     {
-      id: "06",
-      slug: "pantry-workspace",
-      title: "PANTRY & WORKSPACE",
-      desc: "Everyday pantry supplies and workspace consumables. Stock your breakrooms with essential office consumables and workplace essentials.",
-      icon: <Coffee size={24} />
-    }
+      id: '06',
+      slug: 'procurement-gifts',
+      title: 'Procurement Supplies & Corporate Gifts',
+      image: procurementGiftsImg,
+      imageAlt: 'Business procurement supplies and corporate gifting sets with executive gift boxes, insulated tumbler, metal pen, and leather diary',
+      accent: '#3B4D8F',
+      accentBg: 'rgba(59, 77, 143, 0.09)',
+      icon: <Gift size={20} aria-hidden="true" />,
+      items: [
+        'Procurement Supplies',
+        'Corporate Gifts',
+        'Promotional Items',
+        'Custom Gifting Solutions',
+        'Business Gifting',
+        'And More',
+      ],
+    },
   ];
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Header text reveal
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".products-header",
-          start: "top 85%"
-        }
-      });
-      tl.from(".gs-header-item", {
-        opacity: 0,
-        y: 20,
-        duration: 0.5,
-        stagger: 0.1,
-        ease: "power2.out"
+    runResponsiveMotion(({ isDesktop }) => {
+      animateSectionReveal('.gs-header-item', '.products-header', {
+        y: 18,
+        duration: MOTION.duration.base,
+        stagger: isDesktop ? MOTION.stagger.base : 0.06,
       });
 
-      // Grid Activation (Supply Flow)
-      gsap.fromTo(".product-card",
-        { scale: 0.96, opacity: 0.4 },
-        {
-          scrollTrigger: {
-            trigger: ".products-grid",
-            start: "top 80%",
-          },
-          scale: 1,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out"
-        }
-      );
-
-      // Border flash effect on activation
-      gsap.to(".product-card", {
+      gsap.from('.product-card', {
         scrollTrigger: {
-          trigger: ".products-grid",
-          start: "top 80%",
+          trigger: '.products-grid',
+          start: MOTION.triggerStart,
+          once: true,
         },
-        borderColor: "#0F4C81",
-        duration: 0.4,
-        stagger: 0.15,
-        yoyo: true,
-        repeat: 1,
-        ease: "power1.inOut"
+        y: 24,
+        opacity: 0,
+        duration: MOTION.duration.base,
+        stagger: isDesktop ? 0.08 : 0.05,
+        ease: MOTION.ease.entrance,
+        clearProps: 'transform,opacity',
       });
 
-      // Clean Hover animations (No magnetic effects)
-      const cards = gsap.utils.toArray(".product-card");
-      cards.forEach(card => {
-        const icon = card.querySelector(".card-icon");
-        const hoverTl = gsap.timeline({ paused: true, defaults: { ease: "power2.out", duration: 0.3 } });
-        hoverTl.to(icon, { scale: 1.02, y: -2 }, 0);
-
-        card.addEventListener("mouseenter", () => hoverTl.play());
-        card.addEventListener("mouseleave", () => hoverTl.reverse());
+      gsap.from('.product-card .card-icon', {
+        scrollTrigger: {
+          trigger: '.products-grid',
+          start: MOTION.triggerStart,
+          once: true,
+        },
+        scale: 0.86,
+        opacity: 0,
+        duration: 0.45,
+        stagger: isDesktop ? 0.08 : 0.05,
+        delay: 0.1,
+        ease: MOTION.ease.smooth,
+        clearProps: 'transform,opacity',
       });
+
+      return attachHoverMotion(productsRef.current, '.product-card', () => ({
+        enter: { y: -5, duration: 0.28, ease: 'power2.out' },
+        leave: { y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform' },
+        children: [
+          {
+            selector: '.product-image',
+            enter: { scale: 1.04, duration: 0.35, ease: 'power2.out' },
+            leave: { scale: 1, duration: 0.35, ease: 'power2.out', clearProps: 'transform' },
+          },
+          {
+            selector: '.card-icon',
+            enter: { scale: 1.08, y: -2, duration: 0.26, ease: 'power2.out' },
+            leave: { scale: 1, y: 0, duration: 0.26, ease: 'power2.out', clearProps: 'transform' },
+          },
+        ],
+      }));
     });
   }, { scope: productsRef, dependencies: [location.pathname] });
 
-
-
   return (
-    <section id="products" className="products" ref={productsRef}>
+    <section id="products" className="products" ref={productsRef} aria-labelledby="products-heading">
       <div className="container">
         <div className="products-header">
           <div className="gs-header-item">
             <span className="section-label">WHAT WE SUPPLY</span>
           </div>
           <div className="gs-header-item">
-            <h2 className="section-title">Everything your business needs,<br />from one supply partner.</h2>
-          </div>
-          <div className="gs-header-item">
-            <p className="section-subtitle">
-              From workplace essentials to operational and safety requirements, we help businesses source everyday products through one dependable supply partner.
-            </p>
+            <h2 id="products-heading" className="section-title">
+              Everything your business needs, from one partner.
+            </h2>
           </div>
         </div>
 
         <div className="products-grid">
           {categories.map((cat) => (
-            <div
+            <article
               key={cat.id}
               className="product-card"
-              style={{ display: 'flex' }}
+              style={{
+                '--card-accent': cat.accent,
+                '--card-accent-bg': cat.accentBg,
+              }}
             >
+              <div className="product-image-wrapper">
+                <img
+                  src={cat.image}
+                  alt={cat.imageAlt}
+                  className="product-image"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
               <div className="card-content-wrapper">
                 <div className="card-header">
                   <div className="card-icon">{cat.icon}</div>
+                  <h3 className="card-title">{cat.title}</h3>
                 </div>
-                <h3 className="card-title">{cat.title}</h3>
-                <p className="card-desc">{cat.desc}</p>
+
+                <ul className="product-items-list">
+                  {cat.items.map((item) => (
+                    <li key={item} className={item === 'And More' ? 'product-item-more' : ''}>
+                      <Check size={14} className="product-item-check" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={buildCategoryWhatsAppUrl(cat.title)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="product-enquiry-btn"
+                  aria-label={`Enquire via WhatsApp for ${cat.title}`}
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>Enquire via WhatsApp</span>
+                  <ArrowUpRight size={15} className="product-enquiry-arrow" aria-hidden="true" />
+                </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

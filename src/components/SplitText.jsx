@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * A custom utility to split text into animateable lines and words,
  * serving as a free alternative to GSAP's premium SplitText plugin.

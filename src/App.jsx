@@ -13,21 +13,30 @@ function App() {
   const location = useLocation();
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+
     // Ensure ScrollTrigger recalculates page height on route change
-    setTimeout(() => ScrollTrigger.refresh(), 100);
+    const timerId = window.setTimeout(() => ScrollTrigger.refresh(), 100);
 
     // Handle hash scrolling
+    let hashTimerId;
     if (location.hash) {
-      setTimeout(() => {
+      hashTimerId = window.setTimeout(() => {
         const id = location.hash.replace('#', '');
         const element = document.getElementById(id);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior });
         }
       }, 100);
     } else {
       window.scrollTo(0, 0);
     }
+
+    return () => {
+      window.clearTimeout(timerId);
+      if (hashTimerId) window.clearTimeout(hashTimerId);
+    };
   }, [location.pathname, location.hash]);
 
   return (

@@ -69,9 +69,9 @@
 }
 
 .hero-title {
-  font-size: 72px;
-  line-height: 1.05;
-  margin-bottom: 32px;
+  font-size: clamp(44px, 4.8vw, 66px);
+  line-height: 1.06;
+  margin-bottom: 22px;
   letter-spacing: -1px;
   color: var(--blue-slate);
 }
@@ -82,17 +82,17 @@
 
 .hero-text {
   font-size: 20px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--text-main);
-  margin-bottom: 48px;
-  max-width: 540px;
+  margin-bottom: 32px;
+  max-width: 500px;
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .hero-trust-line {
@@ -141,19 +141,6 @@
   background: radial-gradient(circle, rgba(179, 222, 248, 0.4) 0%, rgba(179, 222, 248, 0) 70%);
   border-radius: 50%;
   z-index: 1;
-  animation: pulse-bg 8s infinite alternate ease-in-out;
-}
-
-@keyframes pulse-bg {
-  0% {
-    transform: translate(-50%, -50%) scale(0.95);
-    opacity: 0.6;
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(1.05);
-    opacity: 1;
-  }
 }
 
 .hub-main-image {
@@ -163,22 +150,11 @@
   height: auto;
   object-fit: contain;
   mix-blend-mode: darken;
-  /* Makes the white background transparent against the container */
-  animation: slideUpFade 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  opacity: 0;
-  transform: translateY(40px);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@keyframes slideUpFade {
-  0% {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-hub-visual:hover .hub-main-image {
+  transform: scale(1.02);
 }
 
 .hub-label {
@@ -196,9 +172,11 @@
   align-items: center;
   gap: 6px;
   border: 1px solid rgba(88, 161, 211, 0.15);
-  opacity: 0;
-  transform: scale(0.8);
-  animation: popInStagger 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transition: box-shadow var(--transition-smooth);
+}
+
+.hub-label:hover {
+  box-shadow: var(--shadow-md);
 }
 
 .hub-label .label-dot {
@@ -208,47 +186,30 @@
   background-color: var(--blue-gray);
 }
 
-@keyframes popInStagger {
-  0% {
-    opacity: 0;
-    transform: scale(0.8) translateY(10px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-/* Specific Label Positioning & Stagger Delays */
+/* Specific Label Positioning */
 .label-packaging {
   top: 10%;
   left: 0%;
-  animation-delay: 0.6s;
 }
 
 .label-safety {
   top: 25%;
   right: -5%;
-  animation-delay: 0.8s;
 }
 
 .label-cleaning {
   bottom: 35%;
   left: -10%;
-  animation-delay: 1.0s;
 }
 
 .label-office {
   bottom: 15%;
   right: 5%;
-  animation-delay: 1.2s;
 }
 
 .label-workspace {
   top: 5%;
   right: 15%;
-  animation-delay: 1.4s;
 }
 
 

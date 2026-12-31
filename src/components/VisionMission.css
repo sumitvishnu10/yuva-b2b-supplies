@@ -42,17 +42,17 @@
 
 .vm-card {
   background-color: rgba(179, 222, 248, 0.05); /* Extremely subtle powder blue */
-  padding: 64px 48px;
-  border-radius: 4px;
+  padding: 44px 40px;
+  border-radius: 6px;
   border: 1px solid rgba(88, 161, 211, 0.2); /* Thin Blue Gray border */
   box-shadow: var(--shadow-sm);
   position: relative;
-  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
 }
 
 .vm-card:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
+  border-color: rgba(88, 161, 211, 0.45);
 }
 
 .vm-quote-icon {

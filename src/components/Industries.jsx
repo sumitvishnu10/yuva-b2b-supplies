@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Building2, GraduationCap, Factory, Car, Wrench, Truck, ShoppingCart, Stethoscope, HardHat, Hotel } from 'lucide-react';
+import { MOTION, runResponsiveMotion, animateSectionReveal, attachHoverMotion } from '../utils/motion';
 import './Industries.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,66 +12,54 @@ export function Industries() {
   const indRef = useRef(null);
 
   const industries = [
-    { id: "01", name: "Offices & Corporate", icon: <Building2 size={24} /> },
-    { id: "02", name: "Educational Institutions", icon: <GraduationCap size={24} /> },
-    { id: "03", name: "Manufacturing Industries", icon: <Factory size={24} /> },
-    { id: "04", name: "Automobile & Auto Components", icon: <Car size={24} /> },
-    { id: "05", name: "Engineering", icon: <Wrench size={24} /> },
-    { id: "06", name: "Warehouses & Logistics", icon: <Truck size={24} /> },
-    { id: "07", name: "Food & FMCG", icon: <ShoppingCart size={24} /> },
-    { id: "08", name: "Hospitals & Healthcare", icon: <Stethoscope size={24} /> },
-    { id: "09", name: "Construction", icon: <HardHat size={24} /> },
-    { id: "10", name: "Hotels & Hospitality", icon: <Hotel size={24} /> }
+    { id: "01", name: "Offices & Corporate", icon: <Building2 size={24} aria-hidden="true" /> },
+    { id: "02", name: "Education", icon: <GraduationCap size={24} aria-hidden="true" /> },
+    { id: "03", name: "Manufacturing", icon: <Factory size={24} aria-hidden="true" /> },
+    { id: "04", name: "Automobile & Auto", icon: <Car size={24} aria-hidden="true" /> },
+    { id: "05", name: "Engineering", icon: <Wrench size={24} aria-hidden="true" /> },
+    { id: "06", name: "Warehouses & Logistics", icon: <Truck size={24} aria-hidden="true" /> },
+    { id: "07", name: "Food & FMCG", icon: <ShoppingCart size={24} aria-hidden="true" /> },
+    { id: "08", name: "Healthcare", icon: <Stethoscope size={24} aria-hidden="true" /> },
+    { id: "09", name: "Construction", icon: <HardHat size={24} aria-hidden="true" /> },
+    { id: "10", name: "Hospitality", icon: <Hotel size={24} aria-hidden="true" /> }
   ];
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Intro Content Reveal
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".industries-intro",
-          start: "top 85%"
-        }
-      });
-      tl.from(".gs-intro-elem", {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        stagger: 0.15,
-        ease: "power2.out"
+    runResponsiveMotion(({ isDesktop }) => {
+      animateSectionReveal(".gs-intro-elem", ".industries-intro", {
+        y: 18,
+        duration: MOTION.duration.base,
+        stagger: isDesktop ? 0.12 : 0.08,
       });
 
-      // Cards reveal
+      // Staggered vertical + subtle alternating left/right on desktop only
       gsap.from(".industry-item", {
         scrollTrigger: {
           trigger: ".industries-list",
-          start: "top 85%"
+          start: MOTION.triggerStart,
+          once: true
         },
         opacity: 0,
-        y: 20,
+        y: 18,
+        x: isDesktop ? (index) => (index % 2 === 0 ? -14 : 14) : 0,
         duration: 0.5,
-        stagger: 0.05,
-        ease: "power2.out"
+        stagger: isDesktop ? MOTION.stagger.tight : 0.035,
+        ease: MOTION.ease.entrance,
+        clearProps: "transform,opacity"
       });
 
-      // Subtle Horizontal Flow
-      gsap.to(".industries-list", {
-        scrollTrigger: {
-          trigger: ".industries",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1
-        },
-        x: -40, // Flow slightly to the left
-        ease: "none"
-      });
+      return attachHoverMotion(indRef.current, ".industry-item", () => ({
+        enter: { y: -3, duration: 0.24, ease: "power2.out" },
+        leave: { y: 0, duration: 0.24, ease: "power2.out", clearProps: "transform" },
+        childSelector: ".industry-icon",
+        childEnter: { scale: 1.07, x: 2, duration: 0.24, ease: "power2.out" },
+        childLeave: { scale: 1, x: 0, duration: 0.24, ease: "power2.out", clearProps: "transform" },
+      }));
     });
   }, { scope: indRef });
 
   return (
-    <section id="industries" className="industries bg-light" ref={indRef}>
+    <section id="industries" className="industries bg-light" ref={indRef} aria-labelledby="industries-heading">
       <div className="container">
         <div className="industries-split">
           <div className="industries-intro">
@@ -79,9 +68,9 @@ export function Industries() {
             </div>
 
             <div className="gs-intro-elem">
-              <h2 className="section-title">Supporting businesses across diverse industries.</h2>
-              <p style={{ marginTop: '16px', color: 'var(--text-light)', fontSize: '18px', lineHeight: '1.6' }}>
-                Supplying essential business consumables for offices, manufacturing, engineering, logistics, healthcare, construction and hospitality businesses.
+              <h2 id="industries-heading" className="section-title">Industries we serve.</h2>
+              <p style={{ marginTop: '12px', color: 'var(--text-light)', fontSize: '18px', lineHeight: '1.55' }}>
+                Supplying essential business consumables across Chennai and Tamil Nadu.
               </p>
             </div>
 

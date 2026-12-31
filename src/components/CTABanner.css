@@ -1,6 +1,6 @@
 .cta-banner {
   background-color: var(--classic-blue);
-  padding: 100px 0;
+  padding: 72px 0;
   position: relative;
   overflow: hidden;
   text-align: center;
@@ -48,6 +48,12 @@
   color: var(--classic-blue);
   position: relative;
   overflow: hidden;
+}
+
+.cta-btn-primary:hover {
+  background-color: var(--powder-blue);
+  color: var(--blue-slate);
+  box-shadow: var(--shadow-md);
 }
 
 .cta-btn-primary::after {

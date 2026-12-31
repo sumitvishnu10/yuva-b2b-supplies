@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { Quote } from 'lucide-react';
+import { MOTION, runResponsiveMotion, animateSectionReveal, attachHoverMotion } from '../utils/motion';
 import './VisionMission.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,64 +12,56 @@ export function VisionMission() {
   const vmRef = useRef(null);
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".vision-mission",
-          start: "top 70%",
-        }
+    runResponsiveMotion(({ isDesktop }) => {
+      animateSectionReveal(".vm-card", ".vision-mission", {
+        y: 22,
+        duration: MOTION.duration.base,
+        stagger: isDesktop ? MOTION.stagger.relaxed : 0.08,
       });
 
-      tl.fromTo(".vm-card-vision",
-        { x: -50, opacity: 0, clipPath: "inset(0 100% 0 0)" },
-        { x: 0, opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.out" }
-      )
-        .fromTo(".vm-card-mission",
-          { x: 50, opacity: 0, clipPath: "inset(0 0 0 100%)" },
-          { x: 0, opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power3.out" },
-          "-=0.9"
-        );
+      if (isDesktop) {
+        gsap.to(".vm-background-drift", {
+          scrollTrigger: {
+            trigger: ".vision-mission",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          },
+          y: 24,
+          ease: "none"
+        });
+      }
 
-      // Background drift
-      gsap.to(".vm-background-drift", {
-        scrollTrigger: {
-          trigger: ".vision-mission",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1
-        },
-        x: -100,
-        y: 100,
-        ease: "none"
-      });
+      return attachHoverMotion(vmRef.current, ".vm-card", () => ({
+        enter: { y: -3, duration: 0.26, ease: "power2.out" },
+        leave: { y: 0, duration: 0.26, ease: "power2.out", clearProps: "transform" },
+      }));
     });
   }, { scope: vmRef });
 
   return (
-    <section className="vision-mission" ref={vmRef}>
+    <section id="vision-mission" className="vision-mission" ref={vmRef}>
       <div className="vm-background-curves">
         <div className="vm-background-drift"></div>
       </div>
 
       <div className="container relative z-10">
         <div className="vm-grid">
-          <div className="vm-card vm-card-vision">
-            <Quote size={48} className="vm-quote-icon" />
-            <span className="vm-label">VISION</span>
+          <article className="vm-card vm-card-vision">
+            <Quote size={48} className="vm-quote-icon" aria-hidden="true" />
+            <h2 className="vm-label">VISION</h2>
             <p className="vm-text">
-              "To become a trusted and preferred B2B supply partner for businesses across South India, delivering reliable products, seamless procurement and dependable service that help our customers operate, grow and succeed."
+              "To be the trusted B2B supply partner across South India, delivering reliable products and seamless procurement for growing businesses."
             </p>
-          </div>
+          </article>
 
-          <div className="vm-card vm-card-mission">
-            <Quote size={48} className="vm-quote-icon" />
-            <span className="vm-label">MISSION</span>
+          <article className="vm-card vm-card-mission">
+            <Quote size={48} className="vm-quote-icon" aria-hidden="true" />
+            <h2 className="vm-label">MISSION</h2>
             <p className="vm-text">
-              "To simplify business procurement through quality products, competitive pricing, reliable supply and responsive service — helping our customers operate better, grow faster and succeed together."
+              "To simplify business procurement through quality supplies, competitive pricing, and responsive service."
             </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>

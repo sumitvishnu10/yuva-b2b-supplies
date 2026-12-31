@@ -2,7 +2,9 @@ import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import aboutNetworkBg from '../assets/about_supply_network.png';
+import { MOTION, runResponsiveMotion, animateClipReveal, attachHoverMotion } from '../utils/motion';
+import aboutNetworkBg from '../assets/about_supply_network.webp';
+import aboutNetwork540 from '../assets/about_supply_network-540.webp';
 import './About.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,77 +13,91 @@ export function About() {
   const aboutRef = useRef(null);
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Content Timeline
+    runResponsiveMotion(({ isDesktop }) => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".about-grid",
-          start: "top 80%",
+          start: MOTION.triggerStart,
+          once: true
         }
       });
 
-      tl.fromTo([".gs-label", ".gs-title"],
-        { y: 20, opacity: 0, clipPath: "inset(100% 0 0 0)" },
-        { y: 0, opacity: 1, clipPath: "inset(0% 0 0 0)", duration: 0.6, stagger: 0.15, ease: "power3.out" }
-      )
+      // Opposite directions on desktop: text enters from left, image from right
+      tl.from([".gs-label", ".gs-title"], {
+        x: isDesktop ? -24 : 0,
+        y: isDesktop ? 0 : 18,
+        opacity: 0,
+        duration: MOTION.duration.base,
+        stagger: MOTION.stagger.relaxed,
+        ease: MOTION.ease.entrance,
+        clearProps: "transform,opacity"
+      })
         .from(".about-text-group p", {
-          y: 20,
+          x: isDesktop ? -18 : 0,
+          y: isDesktop ? 0 : 14,
           opacity: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out"
-        }, "-=0.4")
+          duration: 0.55,
+          stagger: isDesktop ? 0.12 : 0.08,
+          ease: MOTION.ease.entrance,
+          clearProps: "transform,opacity"
+        }, "-=0.35")
         .from(".gs-highlight", {
-          y: 20,
+          x: isDesktop ? -14 : 0,
+          y: isDesktop ? 0 : 14,
           opacity: 0,
           duration: 0.5,
-          ease: "power2.out"
-        }, "-=0.3");
+          ease: MOTION.ease.entrance,
+          clearProps: "transform,opacity"
+        }, "-=0.25")
+        .from(".highlight-line", {
+          scaleY: 0,
+          transformOrigin: "top center",
+          duration: 0.45,
+          ease: MOTION.ease.smooth,
+          clearProps: "transform"
+        }, "-=0.35");
 
-      // Image Reveal Left to Right
-      gsap.fromTo(".about-image-wrapper",
-        { clipPath: "inset(0 100% 0 0)", opacity: 0 },
-        {
-          scrollTrigger: {
-            trigger: ".about-image-wrapper",
-            start: "top 80%",
-          },
-          clipPath: "inset(0 0% 0 0)",
-          opacity: 1,
-          duration: 0.7,
-          ease: "power3.out"
-        }
-      );
-
-      // Subtle Parallax (Image moves up, Text moves down)
-      gsap.to(".about-image", {
-        scrollTrigger: {
-          trigger: ".about-grid",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true
-        },
-        y: -25,
-        ease: "none"
+      // Image enters smoothly from opposite direction with mask reveal
+      animateClipReveal(".about-image-wrapper", ".about-image-wrapper", {
+        fromClip: isDesktop ? "inset(0 0 0 100% round 12px)" : "inset(0 0 100% 0 round 12px)",
+        toClip: "inset(0 0% 0 0 round 12px)",
+        duration: MOTION.duration.slow,
       });
 
-      gsap.to(".about-content", {
+      gsap.from(".about-image-wrapper", {
         scrollTrigger: {
-          trigger: ".about-grid",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true
+          trigger: ".about-image-wrapper",
+          start: MOTION.triggerStart,
+          once: true
         },
-        y: 10,
-        ease: "none"
+        x: isDesktop ? 24 : 0,
+        y: isDesktop ? 0 : 16,
+        duration: MOTION.duration.slow,
+        ease: MOTION.ease.entrance,
+        clearProps: "transform"
       });
+
+      gsap.from(".about-image", {
+        scrollTrigger: {
+          trigger: ".about-image-wrapper",
+          start: MOTION.triggerStart,
+          once: true
+        },
+        scale: 1.05,
+        duration: MOTION.duration.slow,
+        ease: MOTION.ease.entrance,
+        clearProps: "transform"
+      });
+
+      return attachHoverMotion(aboutRef.current, ".about-highlight", () => ({
+        enter: { y: -3, duration: 0.25, ease: "power2.out" },
+        leave: { y: 0, duration: 0.25, ease: "power2.out", clearProps: "transform" },
+      }));
     });
   }, { scope: aboutRef });
 
   return (
-    <section id="about" className="about" ref={aboutRef}>
+    <section id="about" className="about" ref={aboutRef} aria-labelledby="about-heading">
       <div className="about-container">
         <div className="about-grid">
           {/* Left Content */}
@@ -90,16 +106,13 @@ export function About() {
               <span className="section-label">ABOUT US</span>
             </div>
 
-            <h2 className="section-title gs-title">
+            <h2 id="about-heading" className="section-title gs-title">
               One dependable partner for your everyday business supplies.
             </h2>
 
             <div className="about-text-group">
               <p>
-                YUVA B2B SUPPLIES is a Chennai-based B2B supply and distribution company helping businesses source essential workplace and operational supplies through a dependable single-point procurement partner.
-              </p>
-              <p>
-                We provide a wide range of essential business supplies, making everyday procurement simpler and more efficient for organizations across South India.
+                YUVA B2B SUPPLIES simplifies business procurement across Chennai and Tamil Nadu with quality products in stationery, cleaning, packaging, safety, pantry, and corporate gifting—streamlining everyday supply needs through reliable service and competitive pricing.
               </p>
             </div>
 
@@ -113,13 +126,17 @@ export function About() {
           </div>
 
           {/* Right Image */}
-          <div className="about-image-wrapper" style={{ overflow: 'hidden', borderRadius: '12px' }}>
+          <div className="about-image-wrapper">
             <img
               src={aboutNetworkBg}
-              alt="YUVA B2B Supplies warehouse inventory in Chennai"
+              srcSet={`${aboutNetwork540} 540w, ${aboutNetworkBg} 960w`}
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 600px, 50vw"
+              alt="YUVA B2B SUPPLIES distribution warehouse in Chennai stocked with PPE safety gear, cleaning chemicals, packaging cartons, and office stationery"
               className="about-image"
-              style={{ willChange: 'transform' }}
+              width="960"
+              height="960"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>

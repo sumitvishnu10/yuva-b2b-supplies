@@ -1,122 +1,163 @@
 import { useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { scrollToSection } from '../utils/scrollToSection';
-import b2bProductsImage from '../assets/b2b_products_isolated.png';
+import { MOTION, runResponsiveMotion, attachHoverMotion } from '../utils/motion';
+import b2bProductsImage from '../assets/b2b_products_isolated.webp';
+import b2bProducts520 from '../assets/b2b_products_isolated-520.webp';
 import './Hero.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Hero() {
   const heroRef = useRef(null);
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
+    runResponsiveMotion(({ isDesktop }) => {
+      const tl = gsap.timeline();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Fast, elegant sequence finishing quickly (Starts after Navbar animation ~0.3s)
-      const tl = gsap.timeline({ delay: 0.3 });
-
-      // 1. Headline
-      tl.fromTo(".gs-split-line",
-        {
-          opacity: 0,
-          y: 20,
-          clipPath: "inset(0 100% 0 0)"
-        },
-        {
-          opacity: 1,
-          y: 0,
-          clipPath: "inset(0 0% 0 0)",
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power2.out"
-        }
-      )
-        // 2. Paragraph
+      // 1. Headline word reveal inside clipped lines (0.85s)
+      tl.from(".gs-split-word", {
+        yPercent: 105,
+        duration: MOTION.duration.slow,
+        stagger: isDesktop ? 0.07 : 0.04,
+        ease: MOTION.ease.entrance,
+        clearProps: "transform"
+      }, 0)
+        // 2. Supporting paragraph (kept immediately paintable for LCP while gliding smoothly)
         .from(".hero-text", {
-          opacity: 0,
-          y: 15,
-          duration: 0.5,
-          ease: "power2.out"
-        }, "-=0.4")
-        // 3. Buttons
+          y: 12,
+          duration: 0.65,
+          ease: MOTION.ease.entrance,
+          clearProps: "transform"
+        }, 0.08)
+        // 3. CTA Buttons (0.55s)
         .from(".hero-cta-group .btn", {
           opacity: 0,
-          y: 15,
-          duration: 0.4,
-          stagger: 0.1,
-          ease: "power2.out"
-        }, "-=0.3")
-        // Trust Line
-        .from(".trust-item", {
-          opacity: 0,
-          duration: 0.4,
-          stagger: 0.1,
-          ease: "power2.out"
-        }, "-=0.2")
-        // 4. Hero Visual Focus Shift (Simple fade & slide, no zoom)
-        .fromTo(".hero-hub-wrapper",
+          y: 14,
+          duration: 0.55,
+          stagger: isDesktop ? 0.09 : 0.05,
+          ease: MOTION.ease.entrance,
+          clearProps: "transform,opacity"
+        }, 0.16)
+        // 4. Subtle clip-path reveal on Hero visual + gentle image settle
+        .fromTo(".hero-hub-visual",
           {
-            opacity: 0,
-            y: 20
+            clipPath: "inset(8% 8% 8% 8% round 16px)",
+            opacity: 0.01
           },
           {
+            clipPath: "inset(0% 0% 0% 0% round 0px)",
             opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: "power2.out"
+            duration: 0.8,
+            ease: MOTION.ease.entrance,
+            clearProps: "clipPath,opacity"
           },
-          "-=0.6")
-        // Labels pop in softly
+          0.08)
+        .from(".hub-main-image", {
+          scale: 1.04,
+          duration: 0.85,
+          ease: MOTION.ease.entrance,
+          clearProps: "transform"
+        }, 0.08)
+        // 6. Hub Labels
         .from(".hub-label", {
           opacity: 0,
           y: 10,
+          scale: 0.94,
           duration: 0.4,
-          stagger: 0.05,
-          ease: "power2.out"
-        }, "-=0.4");
+          stagger: isDesktop ? 0.05 : 0.03,
+          ease: MOTION.ease.smooth,
+          clearProps: "transform,opacity"
+        }, 0.28);
+
+      // Subtle desktop-only parallax on decorative background & labels
+      if (isDesktop) {
+        gsap.to(".hub-bg-graphic", {
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+          },
+          y: 26,
+          ease: "none"
+        });
+
+        gsap.to(".hub-label", {
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+          },
+          y: -10,
+          ease: "none"
+        });
+      }
+
+      const cleanBtnHover = attachHoverMotion(heroRef.current, ".hero-cta-group .btn", () => ({
+        enter: { y: -2, scale: 1.02, duration: 0.22, ease: "power2.out" },
+        leave: { y: 0, scale: 1, duration: 0.22, ease: "power2.out", clearProps: "transform" },
+      }));
+
+      const cleanLabelHover = attachHoverMotion(heroRef.current, ".hub-label", () => ({
+        enter: { y: -2, scale: 1.03, duration: 0.22, ease: "power2.out" },
+        leave: { y: 0, scale: 1, duration: 0.22, ease: "power2.out", clearProps: "transform" },
+      }));
+
+      return () => {
+        cleanBtnHover();
+        cleanLabelHover();
+      };
     });
   }, { scope: heroRef });
 
   return (
-    <section id="home" className="hero" ref={heroRef}>
+    <section id="home" className="hero" ref={heroRef} aria-labelledby="hero-heading">
       <div className="hero-split">
         <div className="hero-content">
           <div className="hero-container">
-            <h1 className="hero-title">
+            <h1 id="hero-heading" className="hero-title">
               <div className="gs-split-line" style={{ overflow: 'hidden' }}>
-                <span className="gs-split-word" style={{ display: 'inline-block' }}>ONE</span>{' '}
-                <span className="gs-split-word" style={{ display: 'inline-block' }}>PARTNER.</span>
+                <span className="gs-split-word" style={{ display: 'inline-block' }}>One</span>{' '}
+                <span className="gs-split-word" style={{ display: 'inline-block' }}>Partner.</span>
               </div>
               <div className="gs-split-line" style={{ overflow: 'hidden' }}>
-                <span className="gs-split-word" style={{ display: 'inline-block' }}>ALL</span>{' '}
-                <span className="gs-split-word highlight-blue" style={{ display: 'inline-block' }}>SUPPLIES.</span>
+                <span className="gs-split-word" style={{ display: 'inline-block' }}>Every</span>{' '}
+                <span className="gs-split-word highlight-blue" style={{ display: 'inline-block' }}>Business</span>{' '}
+                <span className="gs-split-word highlight-blue" style={{ display: 'inline-block' }}>Supply.</span>
               </div>
             </h1>
 
             <p className="hero-text">
-              <strong style={{ fontFamily: 'var(--font-heading)', color: 'var(--classic-blue)' }}>YUVA B2B SUPPLIES</strong> is a Chennai-based B2B supply and distribution company providing office, industrial, packaging, cleaning, safety and workplace supplies for businesses.
+              Reliable B2B supplies for your everyday business needs.
             </p>
 
             <div className="hero-cta-group">
               <button type="button" className="btn btn-primary" onClick={() => scrollToSection('contact')}>Request a Quote</button>
               <button type="button" className="btn btn-secondary" onClick={() => scrollToSection('products')}>Explore Products</button>
             </div>
-
-            <div className="hero-trust-line">
-              <span className="trust-item">✓ Reliable Products</span>
-              <span className="trust-item">✓ Competitive Pricing</span>
-              <span className="trust-item">✓ Responsive Service</span>
-            </div>
           </div>
         </div>
 
         {/* Right Image / Supply Hub Visual */}
-        <div className="hero-hub-wrapper" style={{ willChange: 'transform, opacity, clip-path' }}>
+        <div className="hero-hub-wrapper">
           <div className="hero-hub-visual">
             <div className="hub-bg-graphic"></div>
 
-            <img src={b2bProductsImage} alt="YUVA B2B Supply Ecosystem" className="hub-main-image" />
+            <img
+              src={b2bProductsImage}
+              srcSet={`${b2bProducts520} 520w, ${b2bProductsImage} 960w`}
+              sizes="(max-width: 640px) 92vw, 500px"
+              alt="Wholesale B2B supplies in Chennai including corrugated packaging boxes, safety helmets, PPE goggles, cleaning chemicals, and office stationery"
+              className="hub-main-image"
+              width="500"
+              height="500"
+              fetchPriority="high"
+              decoding="async"
+            />
 
             <div className="hub-label label-packaging">
               <span className="label-dot"></span> PACKAGING
