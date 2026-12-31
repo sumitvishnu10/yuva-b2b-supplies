@@ -136,7 +136,6 @@ export function Hero() {
             </p>
 
             <div className="hero-cta-group">
-              <button type="button" className="btn btn-primary" onClick={() => scrollToSection('contact')}>Request a Quote</button>
               <button type="button" className="btn btn-secondary" onClick={() => scrollToSection('products')}>Explore Products</button>
             </div>
           </div>
