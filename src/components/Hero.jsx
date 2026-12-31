@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { scrollToSection } from '../utils/scrollToSection';
 import b2bProductsImage from '../assets/b2b_products_isolated.png';
 import './Hero.css';
 
@@ -98,8 +99,8 @@ export function Hero() {
             </p>
 
             <div className="hero-cta-group">
-              <a href="/#contact" className="btn btn-primary">Request a Quote</a>
-              <a href="/#products" className="btn btn-secondary">Explore Products</a>
+              <button type="button" className="btn btn-primary" onClick={() => scrollToSection('contact')}>Request a Quote</button>
+              <button type="button" className="btn btn-secondary" onClick={() => scrollToSection('products')}>Explore Products</button>
             </div>
 
             <div className="hero-trust-line">

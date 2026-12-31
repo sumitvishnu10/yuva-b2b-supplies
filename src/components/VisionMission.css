@@ -2,7 +2,7 @@
   position: relative;
   background-color: var(--white);
   overflow: hidden;
-  padding: 80px 0;
+  padding: 36px 0;
 }
 
 .vm-background-curves {
@@ -17,13 +17,11 @@
 
 .vm-background-drift {
   position: absolute;
-  top: -10%;
+  top: 10%;
   left: 20%;
   width: 60%;
-  padding-bottom: 60%;
-  background-color: var(--powder-blue);
-  opacity: 0.15;
-  filter: blur(100px);
+  height: 80%;
+  background: radial-gradient(circle, rgba(179, 222, 248, 0.2) 0%, rgba(179, 222, 248, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -94,6 +92,10 @@
 }
 
 @media (max-width: 640px) {
+  .vision-mission {
+    padding: 32px 0;
+  }
+
   .vm-card {
     padding: 40px 24px;
   }

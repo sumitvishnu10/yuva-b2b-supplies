@@ -66,18 +66,6 @@
   transition: all 0.6s ease;
 }
 
-.cta-btn-secondary {
-  background-color: var(--white);
-  border-color: var(--white);
-  color: var(--classic-blue);
-}
-
-.cta-btn-secondary:hover {
-  background-color: var(--powder-blue);
-  border-color: var(--powder-blue);
-  color: var(--classic-blue);
-}
-
 @media (max-width: 768px) {
   .cta-title {
     font-size: 36px;

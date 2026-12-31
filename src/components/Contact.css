@@ -1,5 +1,13 @@
+.contact {
+  padding: 40px 0 80px;
+}
+
 .contact-header {
-  margin-bottom: 64px;
+  margin-bottom: 32px;
+}
+
+.contact-header .section-title {
+  margin-bottom: 0;
 }
 
 .contact-grid {
@@ -149,6 +157,10 @@
 }
 
 @media (max-width: 640px) {
+  .contact {
+    padding: 32px 0 64px;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
   }

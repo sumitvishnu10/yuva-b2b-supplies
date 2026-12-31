@@ -103,10 +103,6 @@ export function Difference() {
               </h3>
             ))}
           </div>
-
-          <div className="diff-btn-wrapper">
-            <a href="/#contact" className="btn btn-primary mt-8">Talk to Our Team</a>
-          </div>
         </div>
       </div>
     </section>

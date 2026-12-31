@@ -1,11 +1,12 @@
 .products {
   background-color: var(--bg-offwhite);
+  padding: 40px 0;
 }
 
 .products-header {
   text-align: center;
   max-width: 800px;
-  margin: 0 auto 64px;
+  margin: 0 auto 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -111,6 +112,10 @@
 }
 
 @media (max-width: 640px) {
+  .products {
+    padding: 32px 0;
+  }
+
   .products-grid {
     grid-template-columns: 1fr;
   }

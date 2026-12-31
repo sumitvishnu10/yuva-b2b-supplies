@@ -1,8 +1,8 @@
 .hero {
   position: relative;
   min-height: auto;
-  padding-top: 90px;
-  /* Clear navbar exactly */
+  padding: 90px 0 0;
+  /* Clear navbar exactly and avoid inheriting section bottom padding */
   display: flex;
   flex-direction: column;
   background-color: var(--white);
@@ -43,7 +43,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 60px 0 40px 0;
+  padding: 60px 0 20px 0;
   z-index: 2;
   position: relative;
 }
@@ -88,10 +88,11 @@
   max-width: 540px;
 }
 
-.hero-actions {
+.hero-cta-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 48px;
+  margin-bottom: 20px;
 }
 
 .hero-trust-line {
@@ -283,12 +284,12 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding-top: 72px;
+    padding: 72px 0 0;
     /* Clear mobile navbar exactly */
   }
 
   .hero-split {
-    padding: 45px 24px 64px 24px;
+    padding: 45px 24px 32px 24px;
     /* 35-50px spacing below navbar */
   }
 
@@ -297,11 +298,11 @@
     line-height: 1.1;
   }
 
-  .hero-actions {
+  .hero-cta-group {
     flex-direction: column;
   }
 
-  .hero-actions .btn {
+  .hero-cta-group .btn {
     width: 100%;
     text-align: center;
   }

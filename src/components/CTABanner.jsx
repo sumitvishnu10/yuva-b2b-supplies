@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { scrollToSection } from '../utils/scrollToSection';
 import './CTABanner.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -83,8 +84,9 @@ export function CTABanner() {
             </p>
 
             <div className="cta-actions">
-              <a href="/#contact" className="btn btn-primary cta-btn-primary" ref={btnRef}>Request a Quote</a>
-              <a href="/#contact" className="btn btn-secondary cta-btn-secondary">Contact Us</a>
+              <button type="button" className="btn btn-primary cta-btn-primary" ref={btnRef} onClick={() => scrollToSection('contact')}>
+                Request a Quote
+              </button>
             </div>
           </div>
         </div>

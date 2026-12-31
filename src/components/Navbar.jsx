@@ -1,9 +1,9 @@
 import { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { scrollToSection } from '../utils/scrollToSection';
 import logoImage from '../assets/yuva-logo.png';
 import './Navbar.css';
 
@@ -99,14 +99,25 @@ export function Navbar() {
 
   const toggleMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleSectionLink = (e, id, closeMenu = false) => {
+    e.preventDefault();
+    if (closeMenu) setMobileMenuOpen(false);
+    scrollToSection(id);
   };
+
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'industries', label: 'Industries' },
+    { id: 'products', label: 'Products' },
+    { id: 'why-us', label: 'Why Us' },
+    { id: 'contact', label: 'Contact' },
+  ];
 
   return (
     <header ref={headerRef} className="navbar">
       <div className="container navbar-container">
-        <Link to="/#home" onClick={scrollToTop} className="logo-link">
+        <a href="#home" onClick={(e) => handleSectionLink(e, 'home')} className="logo-link">
           <div className="branding-top-row">
             <img src={logoImage} alt="YUVA B2B SUPPLIES Logo" className="nav-logo" />
             <div className="branding-text">
@@ -117,21 +128,28 @@ export function Navbar() {
             </div>
           </div>
           <span className="brand-tagline">Your Business, Our Supplies, Grow Together</span>
-        </Link>
+        </a>
 
         <nav className="desktop-nav">
           <ul className="nav-links">
-            <li><Link to="/#home" className={activeSection === 'home' ? 'active' : ''}>Home</Link></li>
-            <li><Link to="/#about" className={activeSection === 'about' ? 'active' : ''}>About</Link></li>
-            <li><Link to="/#industries" className={activeSection === 'industries' ? 'active' : ''}>Industries</Link></li>
-            <li><Link to="/#products" className={activeSection === 'products' ? 'active' : ''}>Products</Link></li>
-            <li><Link to="/#why-us" className={activeSection === 'why-us' ? 'active' : ''}>Why Us</Link></li>
-            <li><Link to="/#contact" className={activeSection === 'contact' ? 'active' : ''}>Contact</Link></li>
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={(e) => handleSectionLink(e, item.id)}
+                  className={activeSection === item.id ? 'active' : ''}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <div className="nav-actions">
-          <Link to="/#contact" className="btn btn-primary">Request a Quote</Link>
+          <button type="button" className="btn btn-primary" onClick={() => scrollToSection('contact')}>
+            Request a Quote
+          </button>
         </div>
 
         <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
@@ -142,15 +160,29 @@ export function Navbar() {
       {/* Mobile Menu */}
       <div className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`}>
         <ul className="mobile-nav-links">
-          <li><Link to="/#home" onClick={toggleMenu} className={activeSection === 'home' ? 'active' : ''}>Home</Link></li>
-          <li><Link to="/#about" onClick={toggleMenu} className={activeSection === 'about' ? 'active' : ''}>About</Link></li>
-          <li><Link to="/#industries" onClick={toggleMenu} className={activeSection === 'industries' ? 'active' : ''}>Industries</Link></li>
-          <li><Link to="/#products" onClick={toggleMenu} className={activeSection === 'products' ? 'active' : ''}>Products</Link></li>
-          <li><Link to="/#why-us" onClick={toggleMenu} className={activeSection === 'why-us' ? 'active' : ''}>Why Us</Link></li>
-          <li><Link to="/#contact" onClick={toggleMenu} className={activeSection === 'contact' ? 'active' : ''}>Contact</Link></li>
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                onClick={(e) => handleSectionLink(e, item.id, true)}
+                className={activeSection === item.id ? 'active' : ''}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
         <div className="mobile-nav-actions">
-          <Link to="/#contact" className="btn btn-primary w-full" onClick={toggleMenu}>Request a Quote</Link>
+          <button
+            type="button"
+            className="btn btn-primary w-full"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              scrollToSection('contact');
+            }}
+          >
+            Request a Quote
+          </button>
         </div>
       </div>
     </header>
