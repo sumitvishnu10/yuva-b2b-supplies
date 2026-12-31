@@ -11,8 +11,6 @@ import {
   Coffee,
   Gift,
   Check,
-  MessageCircle,
-  ArrowUpRight,
 } from 'lucide-react';
 import { MOTION, runResponsiveMotion, animateSectionReveal, attachHoverMotion } from '../utils/motion';
 import officeStationeryImg from '../assets/products/office-stationery.webp';
@@ -24,13 +22,6 @@ import procurementGiftsImg from '../assets/products/procurement-gifts.webp';
 import './Products.css';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const WHATSAPP_NUMBER = '919840415504';
-
-function buildCategoryWhatsAppUrl(categoryTitle) {
-  const text = `Hello YUVA B2B SUPPLIES, I would like to request a quote for ${categoryTitle}.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-}
 
 export function Products() {
   const location = useLocation();
@@ -258,18 +249,6 @@ export function Products() {
                     </li>
                   ))}
                 </ul>
-
-                <a
-                  href={buildCategoryWhatsAppUrl(cat.title)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="product-enquiry-btn"
-                  aria-label={`Enquire via WhatsApp for ${cat.title}`}
-                >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  <span>Enquire via WhatsApp</span>
-                  <ArrowUpRight size={15} className="product-enquiry-arrow" aria-hidden="true" />
-                </a>
               </div>
             </article>
           ))}

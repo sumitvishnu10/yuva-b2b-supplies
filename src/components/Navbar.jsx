@@ -66,29 +66,12 @@ export function Navbar() {
           stagger: 0.04,
           ease: MOTION.ease.smooth,
           clearProps: "transform,opacity"
-        }, "-=0.2")
-          .from(".nav-actions .btn", {
-            y: -6,
-            opacity: 0,
-            duration: MOTION.duration.fast,
-            ease: MOTION.ease.smooth,
-            clearProps: "transform,opacity"
-          }, "-=0.2");
+        }, "-=0.2");
 
-        const cleanNavHover = attachHoverMotion(headerRef.current, ".nav-links a", () => ({
+        return attachHoverMotion(headerRef.current, ".nav-links a", () => ({
           enter: { y: -1, duration: 0.2, ease: "power2.out" },
           leave: { y: 0, duration: 0.2, ease: "power2.out", clearProps: "transform" },
         }));
-
-        const cleanBtnHover = attachHoverMotion(headerRef.current, ".nav-actions .btn", () => ({
-          enter: { y: -2, scale: 1.02, duration: 0.22, ease: "power2.out" },
-          leave: { y: 0, scale: 1, duration: 0.22, ease: "power2.out", clearProps: "transform" },
-        }));
-
-        return () => {
-          cleanNavHover();
-          cleanBtnHover();
-        };
       }
     });
 
@@ -158,11 +141,7 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="nav-actions">
-          <button type="button" className="btn btn-primary" onClick={() => scrollToSection('contact')}>
-            Request a Quote
-          </button>
-        </div>
+        <div className="nav-actions" aria-hidden="true"></div>
 
         <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={mobileMenuOpen}>
           {mobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
@@ -184,18 +163,6 @@ export function Navbar() {
             </li>
           ))}
         </ul>
-        <div className="mobile-nav-actions">
-          <button
-            type="button"
-            className="btn btn-primary w-full"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              scrollToSection('contact');
-            }}
-          >
-            Request a Quote
-          </button>
-        </div>
       </nav>
     </header>
   );
